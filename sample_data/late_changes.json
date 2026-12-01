@@ -1,0 +1,60 @@
+{
+  "expected_epoch": 1,
+  "operator": "evening-desk",
+  "records": [
+    {
+      "key": "first",
+      "revision": 2,
+      "title": "梅厅雨伞失物登记",
+      "body": "梅厅雨伞失物登记。认领时核对伞柄刻字与丢失时段。",
+      "region": "central",
+      "group": "umbrella",
+      "roles": [],
+      "tags": [
+        "梅厅雨伞",
+        "雨具"
+      ],
+      "facets": {
+        "route": "board/near",
+        "class": "雨具"
+      },
+      "starts": 11000,
+      "ends": 14700,
+      "attributes": {
+        "proof": {
+          "observed_at": 14300,
+          "method": "manual",
+          "value": 0.98
+        },
+        "entity": "counter-1",
+        "appearance": {
+          "engraving": [
+            "ＡＢ-12"
+          ],
+          "colour": [
+            "深蓝"
+          ],
+          "material": [
+            "帆布"
+          ]
+        },
+        "custody": {
+          "found": 11400,
+          "counter_opens": 11700
+        }
+      }
+    },
+    {
+      "key": "delayed-error",
+      "title": "梅厅雨伞失物登记",
+      "starts": 15001,
+      "ends": 15000
+    }
+  ],
+  "remove": [
+    {
+      "key": "unrelated",
+      "revision": 2
+    }
+  ]
+}

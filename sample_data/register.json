@@ -1,0 +1,147 @@
+{
+  "expected_epoch": 0,
+  "operator": "duty-desk",
+  "records": [
+    {
+      "key": "first",
+      "revision": 1,
+      "title": "梅厅雨伞失物登记",
+      "body": "梅厅雨伞失物登记。认领时核对伞柄刻字与丢失时段。",
+      "region": "central",
+      "group": "umbrella",
+      "roles": [],
+      "tags": [
+        "梅厅雨伞",
+        "雨具"
+      ],
+      "facets": {
+        "route": "board/near",
+        "class": "雨具"
+      },
+      "starts": 11000,
+      "ends": 14700,
+      "attributes": {
+        "proof": {
+          "observed_at": 11970,
+          "value": 0.97,
+          "method": "manual",
+          "supports": 8
+        },
+        "entity": "counter-1",
+        "appearance": {
+          "engraving": [
+            "ＡＢ-12"
+          ],
+          "colour": [
+            "深蓝"
+          ],
+          "material": [
+            "帆布"
+          ]
+        },
+        "custody": {
+          "found": 11400,
+          "counter_opens": 11700
+        }
+      }
+    },
+    {
+      "key": "private",
+      "revision": 1,
+      "title": "梅厅雨伞候领封存",
+      "body": "梅厅雨伞候领封存。认领时核对伞柄刻字与丢失时段。\n内部协调记录待复核。",
+      "region": "central",
+      "group": "umbrella",
+      "roles": [
+        "internal"
+      ],
+      "tags": [
+        "梅厅雨伞",
+        "雨具"
+      ],
+      "facets": {
+        "route": "board/near",
+        "class": "雨具"
+      },
+      "starts": 11060,
+      "ends": 15200,
+      "attributes": {
+        "proof": {
+          "observed_at": 11870,
+          "value": 0.84,
+          "method": "manual",
+          "supports": 7
+        },
+        "owners": [
+          "internal"
+        ],
+        "entity": "counter-1"
+      }
+    },
+    {
+      "key": "backup",
+      "revision": 1,
+      "title": "梅厅雨伞登记转交",
+      "body": "梅厅雨伞登记转交。认领时核对伞柄刻字与丢失时段。\n备选项应由当班人员确认，接受现场更改。",
+      "region": "central",
+      "group": "textile",
+      "roles": [],
+      "tags": [
+        "梅厅雨伞",
+        "雨具"
+      ],
+      "facets": {
+        "route": "board/near",
+        "class": "雨具"
+      },
+      "starts": 11120,
+      "ends": 15700,
+      "attributes": {
+        "proof": {
+          "observed_at": 11770,
+          "value": 0.71,
+          "method": "manual",
+          "supports": 6
+        },
+        "entity": "counter-2"
+      }
+    },
+    {
+      "key": "unrelated",
+      "revision": 1,
+      "title": "梅厅钥匙到柜台",
+      "body": "梅厅钥匙到柜台。请携带当班签收记录。",
+      "region": "central",
+      "group": "stationery",
+      "roles": [],
+      "tags": [
+        "梅厅钥匙到柜台",
+        "雨具"
+      ],
+      "facets": {
+        "route": "transfer",
+        "class": "雨具"
+      },
+      "starts": 11180,
+      "ends": 16200,
+      "attributes": {
+        "proof": {
+          "observed_at": 11670,
+          "value": 0.58,
+          "method": "manual",
+          "supports": 5
+        },
+        "entity": "counter-3"
+      }
+    }
+  ],
+  "policy": {
+    "aliases": {
+      "展厅小梅门伞": "梅厅雨伞"
+    },
+    "selection": {},
+    "guard": {},
+    "signal": {},
+    "operation": {}
+  }
+}

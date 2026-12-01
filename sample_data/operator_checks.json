@@ -1,0 +1,12 @@
+{
+  "accept": {
+    "engraving": "AB12",
+    "lost_at": "11280"
+  },
+  "deny": {
+    "engraving": "ZZZZ",
+    "lost_at": "11280"
+  },
+  "reason": "IDENTIFYING_MARK_CONFLICT",
+  "evidence": "verification"
+}
