@@ -65,12 +65,15 @@ def confidence_review(leaders, margin, rule):
     }
 
 
-def operator_decisions(rows, policy):
+def operator_decisions(rows, policy, cohort):
     display = []
     for score, candidate, copies in rows:
         result = render(candidate)
         checks = confirmations(candidate)
-        if score < policy.minimum:
+        if cohort.guarded:
+            # 错领越界切换通道后，候选卡一律改判人工，自动放行不再生效。
+            decision = 'MANUAL_HOLD'
+        elif score < policy.minimum:
             decision = 'LOW_CONFIDENCE'
         elif checks < policy.confirmations:
             decision = 'MANUAL_VERIFICATION'
@@ -94,10 +97,24 @@ def decide(snapshot, request, cohort, entries, limit, rule):
         return {'items': [], 'decision': 'INSUFFICIENT_CONFIDENCE', 'observed': round(leaders[0][0], 7)}
     gap = leaders[0][0] - leaders[1][0] if len(leaders) > 1 else None
     review = confidence_review(leaders,gap,rule)
-    manual = gap is not None and gap < rule.gap or review['observed_confirmations'] < rule.confirmations
+    manual = (cohort.guarded
+              or (gap is not None and gap < rule.gap)
+              or review['observed_confirmations'] < rule.confirmations)
     decision = 'NEEDS_REVIEW' if manual else 'SUGGESTED'
-    items = operator_decisions(leaders[:limit],rule)
+    items = operator_decisions(leaders[:limit],rule,cohort)
     groups = sorted({entry['group'] for entry in items})
     review['available_groups'] = groups
     review['sample_size'] = sum(leaders[i][2] for i in range(min(limit,len(leaders))))
+    review['routing_lane'] = cohort.lane
+    review['routing_reason'] = cohort.reason
+    if cohort.guarded:
+        review['channel_switch'] = {
+            'lane': cohort.lane,
+            'reason': cohort.reason,
+            'observed': cohort.observed,
+            'failed': cohort.failed,
+            'error_rate': cohort.error_rate,
+            'threshold': cohort.threshold,
+            'minimum_sample': cohort.minimum_sample,
+        }
     return {'items':items,'decision':decision,'margin':review['gap_spread'],'verification':review}

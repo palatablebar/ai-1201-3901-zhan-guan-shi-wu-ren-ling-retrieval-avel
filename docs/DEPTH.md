@@ -27,5 +27,9 @@
 | TRAP-45 | 混合全角与表情的别名仍能回切原文 | `src/hallclaim/alias_editor/service.py` | `tests/test_alias_editor.py::TestRetrieval::test_rewrite_offsets` |
 | TRAP-53 | 加入其他候选不改变已存在候选的信号 | `src/hallclaim/proof_strength/service.py` | `tests/test_proof_strength.py::TestSignal::test_candidate_invariance_in_mixed_batch` |
 | TRAP-54 | 修改字典后下游不复用上一份索引 | `src/hallclaim/alias_editor/service.py` | `tests/test_alias_editor.py::TestRetrieval::test_upstream_dictionary_replacement` |
+| TRAP-61 | 错领率越界后未切通道、候选卡仍自动放行 | `src/hallclaim/proof_strength/calibration.py` `src/hallclaim/claim_choices/confidence_band.py` | `tests/test_channel_switch.py::TestChannelSwitchFlow::test_breach_then_guarded_then_recovery_uses_only_timely_receipts` |
+| TRAP-62 | 权重压制误伤刚入库、佐证少却可靠的新物 | `src/hallclaim/proof_strength/calibration.py` | `tests/test_channel_switch.py::TestChannelSwitchFlow::test_newly_published_item_is_protected_after_switch` |
+| TRAP-63 | 晚于查询时刻的回执/证明污染当次通道与校准 | `src/hallclaim/proof_strength/calibration.py` | `tests/test_channel_switch.py::TestChannelSwitchFlow::test_late_receipt_cannot_move_the_current_channel` |
+| TRAP-64 | 未来、过期或未核验证明借新物保护混入自动放行 | `src/hallclaim/proof_strength/calibration.py` | `tests/test_channel_switch.py::TestGuardedWeights::test_future_proof_never_participates` |
 
 发布安装同一个版本的索引、信号、限制与排序策略。服务以一次读取获得内容和实时限制，每张回执记录使用的版本与激活代际。

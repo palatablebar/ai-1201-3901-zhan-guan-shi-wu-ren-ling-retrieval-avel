@@ -32,7 +32,10 @@ class Inquiry:
             filtered[code] = field[code]+filtered.get(code,0)
         screen = choose_with_metrics(local,self.request,route,checked)
         certificate = dict(digest=self.release.digest,at=self.request.at,search=receipt,recalled=len(candidates),
-                           route=route.lane,experiment=route.experiment,bucket=route.bucket,route_reason=route.reason)
+                           route=route.lane,experiment=route.experiment,bucket=route.bucket,route_reason=route.reason,
+                           channel=dict(lane=route.lane,reason=route.reason,observed=route.observed,
+                                        failed=route.failed,error_rate=route.error_rate,
+                                        threshold=route.threshold,minimum_sample=route.minimum_sample))
         return dict(screen,**certificate,filtered=filtered,signals=asdict(weights),observation_window=epoch_horizon(local,self.request.at))
 
 

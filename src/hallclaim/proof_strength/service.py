@@ -3,18 +3,19 @@ from dataclasses import replace
 import math
 
 from ..model import ContractError
-from .contracts import SignalPolicy
+from .contracts import RoutingPolicy, SignalPolicy
 from .calibration import configure, pick_route, weight
 
 
 def validate(policy):
-    return configure(SignalPolicy.parse(policy))
+    routing = RoutingPolicy.parse(policy)
+    return configure(SignalPolicy.parse(policy)), routing
 
 
 def calibrate(snapshot, request, candidates, observations):
     policy = SignalPolicy.parse(snapshot.policy)
-    limits = configure(policy)
-    cohort = pick_route(request, observations, limits)
+    limits, routing = validate(snapshot.policy)
+    cohort = pick_route(request, observations, limits, routing)
     report = Counter()
     adjusted = []
     for candidate in candidates:
